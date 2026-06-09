@@ -1,0 +1,20 @@
+# LOCK'D Sports — waitlist Worker config
+# Deploy:  cd waitlist && wrangler deploy
+name = "lockd-waitlist"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+[vars]
+# Only the live site may submit. Add your Pages preview origin while testing.
+ALLOW_ORIGIN = "https://lockdsports.com,https://www.lockdsports.com"
+
+# ── KV store for signups (required to persist) ───────────────────────────────
+# 1) create it:   wrangler kv namespace create WAITLIST
+# 2) paste the printed id below and uncomment:
+# [[kv_namespaces]]
+# binding = "WAITLIST"
+# id = "<paste-namespace-id>"
+
+# ── Admin read access (to pull the list) ─────────────────────────────────────
+#   wrangler secret put ADMIN_KEY        # any long random string
+#   then:  curl -H "x-admin-key: <key>" https://lockd-waitlist.<you>.workers.dev

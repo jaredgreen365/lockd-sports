@@ -1,0 +1,27 @@
+# LOCK'D AI — Cloudflare Worker config
+# Deploy:  cd ai-proxy && wrangler deploy
+name = "lockd-ai"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+
+# Non-secret vars (safe to commit).
+[vars]
+LOCKD_AI_MODEL = "claude-sonnet-4-5"
+# CORS lock: only these origins may call the AI proxy (comma-separated).
+# Production origins for LOCK'D Sports. Add your Pages preview URL while testing,
+# e.g. "...,https://lockd.pages.dev". Use "*" ONLY for local dev.
+ALLOW_ORIGIN = "https://lockdsports.com,https://www.lockdsports.com"
+
+# ── Secrets (NOT in this file — set via the CLI) ─────────────────────────────
+#   wrangler secret put ANTHROPIC_API_KEY     # required — your sk-ant-... key
+#   wrangler secret put LOCKD_APP_KEY         # optional — light app gate; the app
+#                                             #   sends it as the x-lockd-key header
+#                                             #   (set window.LOCKD_AI_KEY to match)
+
+# ── Per-tenant rate limiting (optional but recommended before going public) ──
+# Uncomment to cap requests per (school + IP). Tune limit/period to taste.
+# Docs: https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/
+# [[ratelimit]]
+# name = "RL"
+# namespace_id = 1001          # any unique integer for this Worker
+# simple = { limit = 60, period = 60 }   # 60 requests / 60s per key

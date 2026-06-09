@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOCK'D — One program. One locker. Locked in.</title>
+<meta name="description" content="LOCK'D unifies everything your program runs — schedule, film, training, the playbook, messages and roster — so players, parents and coaches stay on one accord and locked in to everything that matters.">
+<meta property="og:title" content="LOCK'D — one program, locked in">
+<meta property="og:description" content="Everything your program runs, in one place — so players, parents and coaches stay on the same page and know what's going on.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070910; --bg2:#0b0e16; --ink:#eef1f6; --muted:#9aa3b4;
+    --line:rgba(255,255,255,.10); --glass:rgba(255,255,255,.04);
+    --accent:#1C6FB5; --accent-rgb:28,111,181; --accent2:#3f9ae0;
+    --volt:#26E07A; --gold:#FFC53D; --gold-rgb:255,197,61;
+    --display:'Saira Condensed',system-ui,sans-serif;
+    --body:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+  .display{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:-.5px}
+  .volt{color:var(--volt)} .gold{color:var(--gold)} .accent{color:var(--accent2)}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;border-radius:11px;padding:13px 22px;border:1px solid var(--line);background:var(--glass);color:var(--ink);cursor:pointer;transition:.15s;font-family:var(--body)}
+  .btn:hover{transform:translateY(-1px);border-color:rgba(var(--accent-rgb),.6)}
+  .btn.primary{background:linear-gradient(120deg,var(--accent),var(--accent2));border:none;box-shadow:0 10px 30px rgba(var(--accent-rgb),.35)}
+  .btn.gold{background:linear-gradient(120deg,var(--gold),#e0a93b);border:none;color:#1a1205}
+  .eyebrow{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+  /* atmosphere */
+  .orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;z-index:0;pointer-events:none}
+  .orb.a{width:520px;height:520px;background:rgba(var(--accent-rgb),.45);top:-160px;right:-120px}
+  .orb.b{width:440px;height:440px;background:rgba(38,224,122,.18);bottom:-160px;left:-140px}
+  .orb.c{width:360px;height:360px;background:rgba(var(--gold-rgb),.12);top:40%;left:50%}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,9,16,.7);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:var(--display);font-style:italic;font-weight:800;font-size:24px;letter-spacing:-1px;display:flex;align-items:center;gap:9px}
+  .logo .dot{width:9px;height:9px;border-radius:50%;background:var(--volt);box-shadow:0 0 12px var(--volt)}
+  .navlinks{display:flex;align-items:center;gap:26px;font-size:14px;font-weight:600;color:var(--muted)}
+  .navlinks a:hover{color:#fff}
+  @media(max-width:780px){.navlinks a:not(.btn){display:none}}
+
+  /* hero */
+  .hero{position:relative;z-index:1;padding:78px 0 60px;text-align:center}
+  .hero .tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--volt);background:rgba(38,224,122,.1);border:1px solid rgba(38,224,122,.3);padding:6px 14px;border-radius:30px;margin-bottom:22px}
+  .hero h1{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(40px,8vw,86px);line-height:.92;letter-spacing:-1px}
+  .hero h1 .l2{color:var(--volt)} .hero h1 .l3{color:var(--gold)}
+  .hero p{max-width:680px;margin:22px auto 0;font-size:clamp(16px,2vw,19px);color:#c5cbd6}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .heronote{margin-top:16px;font-size:12px;color:var(--muted)}
+
+  /* device mock */
+  .mock{position:relative;z-index:1;margin:46px auto 0;max-width:920px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#0d1119,#080a11);box-shadow:0 40px 100px rgba(0,0,0,.6)}
+  .mock-top{display:flex;align-items:center;gap:7px;padding:11px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .mock-top i{width:11px;height:11px;border-radius:50%;background:#2a2f3a;display:inline-block}
+  .mock-url{margin-left:12px;font-size:12px;color:var(--muted);font-family:ui-monospace,monospace}
+  .mock-body{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:26px}
+  @media(max-width:680px){.mock-body{grid-template-columns:1fr}}
+  .mcard{border:1px solid var(--line);border-radius:13px;padding:18px;background:var(--glass)}
+  .mcard .k{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+  .mcard .v{font-family:var(--display);font-style:italic;font-weight:800;font-size:34px;line-height:1.1;margin-top:4px}
+  .mcard .s{font-size:12px;color:var(--muted)}
+  .mbar{height:7px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:12px;overflow:hidden}
+  .mbar i{display:block;height:100%;background:linear-gradient(90deg,var(--volt),var(--gold))}
+
+  /* sections */
+  section{position:relative;z-index:1;padding:70px 0}
+  .sec-h{text-align:center;max-width:680px;margin:0 auto 44px}
+  .sec-h h2{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(30px,5vw,52px);line-height:1}
+  .sec-h p{color:#c5cbd6;margin-top:14px;font-size:17px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:860px){.grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.grid{grid-template-columns:1fr}}
+  .feat{border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--glass);transition:.18s}
+  .feat:hover{border-color:rgba(var(--accent-rgb),.5);transform:translateY(-3px);background:rgba(255,255,255,.05)}
+  .feat .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(var(--accent-rgb),.16);margin-bottom:14px;color:var(--volt)}
+  .feat .ic svg{width:26px;height:26px}
+  .feat h3{font-family:var(--display);font-style:italic;font-weight:700;text-transform:uppercase;font-size:22px}
+  .feat p{color:#aeb6c4;font-size:14px;margin-top:7px}
+  .feat ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:6px}
+  .feat li{font-size:13px;color:#c5cbd6;display:flex;gap:8px}
+  .feat li::before{content:"▸";color:var(--volt)}
+
+  /* roles */
+  .roles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .role{border:1px solid var(--line);border-radius:30px;padding:9px 20px;font-weight:700;font-size:14px;background:var(--glass);display:inline-flex;align-items:center;gap:8px}
+  .ri{display:inline-flex;color:var(--accent2)}.ri svg{width:18px;height:18px}
+  .role b{font-family:var(--display);font-style:italic}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  @media(max-width:780px){.steps{grid-template-columns:1fr 1fr}}
+  .step{text-align:center}
+  .step .n{font-family:var(--display);font-style:italic;font-weight:800;font-size:48px;color:var(--accent2);line-height:1}
+  .step h4{font-family:var(--display);font-style:italic;text-transform:uppercase;font-size:18px;margin-top:6px}
+  .step p{color:#aeb6c4;font-size:13px;margin-top:4px}
+
+  /* whitelabel banner */
+  .band{border:1px solid var(--line);border-radius:22px;padding:48px 38px;text-align:center;background:radial-gradient(circle at 50% 0,rgba(var(--accent-rgb),.22),transparent 70%),var(--glass)}
+  .band h2{font-family:var(--display);font-style:italic;text-transform:uppercase;font-size:clamp(28px,4.5vw,46px);line-height:1}
+  .band p{color:#c5cbd6;max-width:620px;margin:14px auto 0}
+  .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .chip{font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:7px 13px;color:#c5cbd6}
+
+  /* cta */
+  .signup{display:flex;gap:10px;max-width:480px;margin:24px auto 0;flex-wrap:wrap;justify-content:center}
+  .signup input{flex:1;min-width:220px;background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:13px 16px;color:#fff;font-size:15px;font-family:var(--body)}
+  .signup input:focus{outline:none;border-color:rgba(var(--accent-rgb),.6)}
+  #thanks{display:none;margin-top:14px;color:var(--volt);font-weight:600}
+
+  /* sports */
+  .sports{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .sport{border:1px solid var(--line);border-radius:9px;padding:8px 15px;font-weight:600;font-size:14px;background:var(--glass);color:#c5cbd6;display:inline-flex;align-items:center;gap:7px}
+  .si{display:inline-flex;color:var(--volt)}.si svg{width:16px;height:16px}
+  .sportnote{text-align:center;color:var(--muted);font-size:13px;margin-top:14px}
+
+  /* mission */
+  .mission{border:1px solid var(--line);border-radius:22px;padding:44px 38px;text-align:center;background:radial-gradient(circle at 50% 120%,rgba(38,224,122,.12),transparent 70%),var(--glass)}
+  .mline{font-family:var(--display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(28px,5vw,48px);line-height:1;margin-top:10px}
+  .msub{max-width:680px;margin:18px auto 0;color:#c5cbd6;font-size:16px}
+
+  /* faq */
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:920px;margin:0 auto}
+  @media(max-width:680px){.faq{grid-template-columns:1fr}}
+  .qa{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--glass)}
+  .qa h4{font-family:var(--display);font-style:italic;text-transform:uppercase;font-size:18px}
+  .qa p{color:#aeb6c4;font-size:14px;margin-top:7px}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:13px;position:relative;z-index:1}
+  .foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+  .disc{max-width:760px;margin:18px auto 0;font-size:12px;color:#6c7585;text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+
+<header><div class="wrap"><nav>
+  <div class="logo">LOCK'D</div>
+  <div class="navlinks">
+    <a href="#features">Platform</a>
+    <a href="#how">How it works</a>
+    <a href="#programs">For programs</a>
+    <a href="#faq">FAQ</a>
+    <a class="btn primary" href="alumni-network-shell.html">Enter the demo →</a>
+  </div>
+</nav></div></header>
+
+<!-- HERO -->
+<div class="hero"><div class="wrap">
+  <h1>One program.<br><span class="l2">One locker.</span><br><span class="l3">Locked in.</span></h1>
+  <p>Schedule, film, training, the playbook, messages, the roster — everything your program runs, in one place. So players, parents and coaches stay on one accord, locked in to everything that matters.</p>
+  <div class="cta">
+    <a class="btn primary" href="alumni-network-shell.html">Enter the live demo →</a>
+    <a class="btn" href="#programs">Bring it to your school</a>
+  </div>
+  <div class="heronote">No signup — the live demo runs a full program, every role, top to bottom.</div>
+
+  <!-- mock -->
+  <div class="mock">
+    <div class="mock-top"><i></i><i></i><i></i><span class="mock-url">lockdsports.com</span></div>
+    <div class="mock-body">
+      <div class="mcard"><div class="k">Today · schedule</div><div class="v volt">3:45</div><div class="s">Practice · full pads · field</div><div class="mbar"><i style="width:80%"></i></div></div>
+      <div class="mcard"><div class="k">Film assigned</div><div class="v gold">2 clips</div><div class="s">From your coaches · due tonight</div><div class="mbar"><i style="width:55%"></i></div></div>
+      <div class="mcard"><div class="k">The team</div><div class="v accent">In sync</div><div class="s">Players · parents · coaches</div><div class="mbar"><i style="width:100%"></i></div></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- FEATURES -->
+<section id="features"><div class="wrap">
+  <div class="sec-h"><h2>One platform. <span class="volt">The whole program.</span></h2><p>Stop stitching a dozen apps together. Schedule, film, training, messages, the roster — one place, one source of truth, for everyone.</p></div>
+  <div class="grid">
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5 12 21l9-4.5"/></svg></div><h3>Everything in one place</h3><p>No more app-hopping.</p>
+      <ul><li>Schedule — games, practices, lifts</li><li>Film room &amp; playbook</li><li>Roster &amp; depth chart</li><li>Team messages &amp; announcements</li></ul></div>
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="7.5" r="2.3"/><path d="M16 13.2c2.7.1 4.6 2.2 4.6 4.8"/></svg></div><h3>Everyone in the loop</h3><p>Players, parents &amp; coaches in sync.</p>
+      <ul><li>One source of truth for the team</li><li>Parent oversight &amp; approvals</li><li>Direct coach ↔ player notes</li><li>Nobody misses what's happening</li></ul></div>
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="M7.5 14l3-3 2.5 2 4.5-6"/></svg></div><h3>Know your athletes</h3><p>The program's most important asset.</p>
+      <ul><li>Development &amp; training data</li><li>Availability &amp; wellness</li><li>Grades of play &amp; growth</li><li>Understood by the whole staff</li></ul></div>
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8v8M3.5 10v4M17.5 8v8M20.5 10v4M6.5 12h11"/></svg></div><h3>Train like a pro</h3><p>Elite development in your pocket.</p>
+      <ul><li>AI body scan + position fit</li><li>Workouts by size &amp; body comp</li><li>Form Mirror live coaching</li><li>Film Lab measured speed</li></ul></div>
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10M17 5h3v1.5A3.5 3.5 0 0 1 16.5 10"/><path d="M12 13v3M9 20h6M9.7 20l.6-4M14.3 20l-.6-4"/></svg></div><h3>Compete &amp; stay engaged</h3><p>A reason to open it every day.</p>
+      <ul><li>Team &amp; position-room leaderboards</li><li>Coach-posted challenges</li><li>Game Day live scoreboard</li><li>XP, streaks &amp; trophy case</li></ul></div>
+    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></div><h3>Recruiting &amp; NIL, when it's time</h3><p>Ready for the next level.</p>
+      <ul><li>Verified recruit card + highlight reel</li><li>Coach endorsements &amp; outreach</li><li>NIL page &amp; store — consent-gated</li></ul></div>
+  </div>
+</div></section>
+
+<!-- ROLES -->
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><h2>One locker, <span class="gold">five seats.</span></h2><p>Everyone gets their own view — one source of truth underneath.</p></div>
+  <div class="roles">
+    <div class="role"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11A8.5 6.5 0 0 0 12 5C7.6 5 4 7.9 3.5 12"/><path d="M3.5 12h12.5l3.2 1.4c1.1.5 1.1 2.1 0 2.6L16 18H8a4.5 4.5 0 0 1-4.5-4.5V12Z"/><path d="M8 18v2"/></svg></span><b>Athlete</b></div>
+    <div class="role"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="3" y="13" width="3.6" height="6" rx="1.3"/><rect x="17.4" y="13" width="3.6" height="6" rx="1.3"/><path d="M20 19a4 4 0 0 1-4 3h-2"/></svg></span><b>Coach</b></div>
+    <div class="role"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="2.3"/><circle cx="16" cy="8" r="2.3"/><path d="M3.5 18.5c0-2.8 2-4.3 4.5-4.3s4.5 1.5 4.5 4.3M11.5 18.5c0-2.8 2-4.3 4.5-4.3s4.5 1.5 4.5 4.3"/></svg></span><b>Parent</b></div>
+    <div class="role"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11.5V16c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6v-4.5"/><path d="M22 9v5"/></svg></span><b>Recruiter</b></div>
+    <div class="role"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></span><b>Admin</b></div>
+  </div>
+  <div class="sports">
+    <span class="sport"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="9.5" ry="5.5" transform="rotate(-30 12 12)"/><path d="M8.8 15.2 15.2 8.8"/><path d="M10.6 12.3l1.1 1.1M12.3 10.6l1.1 1.1"/></svg></span>Football</span><span class="sport"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.7 3 9 3 12.8 0M5.6 18.4c3.7-3 9-3 12.8 0"/></svg></span>Basketball</span><span class="sport"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V9.8M9.6 2.6h4.8M18.7 7l1.5-1.5"/></svg></span>Track</span><span class="sport"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m12 8 2.8 2-1.05 3.4h-3.5L9.2 10 12 8Z"/><path d="M12 3.2v2.4M5 9.6 6.8 11M19 9.6 17.2 11M7.3 18.6 8.7 16.6M16.7 18.6 15.3 16.6"/></svg></span>Soccer</span><span class="sport"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M7.4 4.8c1.7 2 2.6 4.5 2.6 7.2s-.9 5.2-2.6 7.2M16.6 4.8c-1.7 2-2.6 4.5-2.6 7.2s.9 5.2 2.6 7.2"/></svg></span>Baseball</span><span class="sport"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3.2c-2.6 3.6-2.6 13.6 0 17.6M3.5 9.4c4.6.9 12 3.7 16.2 8.3M20.5 9.4c-4.6.9-12 3.7-16.2 8.3"/></svg></span>Volleyball</span>
+  </div>
+  <p class="sportnote">Football is live today. LOCK'D is built multi-tenant and multi-sport — more rolling out program by program.</p>
+</div></section>
+
+<!-- HOW -->
+<section id="how"><div class="wrap">
+  <div class="sec-h"><h2>Everyone, <span class="volt">locked in.</span></h2><p>How LOCK'D keeps your whole program on one accord.</p></div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h4>One place for everything</h4><p>Schedule, film, playbook, messages — no more scattered apps.</p></div>
+    <div class="step"><div class="n">2</div><h4>Everyone on the same page</h4><p>Players, parents and coaches see the same source of truth.</p></div>
+    <div class="step"><div class="n">3</div><h4>Know your athletes</h4><p>Development, availability and growth — understood by the staff.</p></div>
+    <div class="step"><div class="n">4</div><h4>Ready for what's next</h4><p>When the time comes, the recruiting tools are right there.</p></div>
+  </div>
+</div></section>
+
+<!-- MISSION -->
+<section style="padding-top:0"><div class="wrap">
+  <div class="mission">
+    <span class="eyebrow">Why we built it</span>
+    <p class="mline">A program runs on a dozen apps. <span class="volt">We made it one.</span></p>
+    <p class="msub">Schedule in one app, film in another, messages somewhere else — and parents left guessing. LOCK'D brings it all together so every player, parent and coach is locked in to the same truth, and the team's most important asset — the athletes — is something everyone actually understands. The locker room, on one accord.</p>
+  </div>
+</div></section>
+
+<!-- WHITE LABEL -->
+<section id="programs"><div class="wrap">
+  <div class="band">
+    <span class="eyebrow">White-label · for programs</span>
+    <h2 style="margin-top:10px">Launch your program <span class="accent">in minutes.</span></h2>
+    <p>Fully white-label. Add your colors, crest, roster and staff — the whole platform rebrands to you, live in minutes. Multi-tenant from day one.</p>
+    <div class="chips"><span class="chip">Your colors &amp; crest</span><span class="chip">Roster import</span><span class="chip">Coach &amp; player invites</span><span class="chip">Live in minutes</span></div>
+    <div class="cta" style="margin-top:26px"><a class="btn gold" href="alumni-network-shell.html?go=onboard">Build a school, live →</a></div>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq"><div class="wrap">
+  <div class="sec-h"><h2>Questions, <span class="accent">answered.</span></h2></div>
+  <div class="faq">
+    <div class="qa"><h4>Is the demo free?</h4><p>Yes. The live demo runs a full program (the Kingwood Mustangs) with every role — no signup, no card. Just open it and explore.</p></div>
+    <div class="qa"><h4>Which sports does it support?</h4><p>Football is live today. LOCK'D is built multi-tenant and multi-sport from the ground up, so new sports and schools launch program by program.</p></div>
+    <div class="qa"><h4>Is the "measured speed" real?</h4><p>It's computed from your film with on-device vision — labeled as vision-estimated, not chip-certified. It's genuinely useful for tracking, PRs and self-comparison.</p></div>
+    <div class="qa"><h4>How does NIL work for minors?</h4><p>Public pages and the store stay behind guardian consent and NIL/eligibility rules. Payments run through a compliant, guardian-controlled platform — nothing goes live or gets sold without an OK.</p></div>
+    <div class="qa"><h4>Is athlete data safe?</h4><p>Guardian consent is required to share anything, and parents get an approvals queue. No data leaves the platform without explicit approval.</p></div>
+    <div class="qa"><h4>Can parents stay in the loop?</h4><p>Yes — parents get their own view: schedule, announcements, their athlete's progress, and an approvals queue. Everyone sees the same source of truth, so nobody's guessing.</p></div>
+  </div>
+</div></section>
+
+<!-- CTA -->
+<section style="text-align:center"><div class="wrap">
+  <div class="sec-h" style="margin-bottom:8px"><h2>Bring LOCK'D <span class="volt">to your school.</span></h2><p>Drop your email and we'll set your staff up with a walkthrough.</p></div>
+  <form id="waitlistForm" class="signup">
+    <input type="email" name="email" placeholder="you@school.edu" required aria-label="email">
+    <input type="text" name="school" placeholder="School / program (optional)" aria-label="school / program">
+    <button class="btn primary" type="submit">Request access</button>
+  </form>
+  <div id="thanks">Thanks — we'll be in touch.</div>
+  <div class="cta" style="margin-top:22px"><a class="btn" href="alumni-network-shell.html">Or just explore the demo →</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div class="logo" style="font-size:20px">LOCK'D</div>
+    <div>© 2026 LOCK'D Sports · lockdsports.com</div>
+    <div><a href="alumni-network-shell.html" style="color:var(--volt);font-weight:600">Enter the demo →</a></div>
+  </div>
+  <div class="disc">Prototype preview. Speed is vision-estimated, not chip-certified. NIL payments run through a compliant, guardian-controlled platform in production; the demo checkout is illustrative. School marks shown are placeholders.</div>
+</div></footer>
+
+<script>
+  // Waitlist capture. Two supported backends (first one set wins):
+  //  • Google Form: window.LOCKD_WAITLIST_FORM = { action:"https://docs.google.com/forms/d/e/<ID>/formResponse", email:"entry.123", school:"entry.456" }
+  //  • Cloudflare Worker: window.LOCKD_WAITLIST_ENDPOINT = "https://...workers.dev"
+  window.LOCKD_WAITLIST_FORM = window.LOCKD_WAITLIST_FORM || {
+    action: "https://docs.google.com/forms/d/1gOb4d-h63SQmOcauE1Uwzk1KBOhpu094UC68AyvvGX0/formResponse",
+    email: "entry.1818363791",
+    school: "entry.274447664"
+  };
+  window.LOCKD_WAITLIST_ENDPOINT = window.LOCKD_WAITLIST_ENDPOINT || null;
+  (function(){
+    var f = document.getElementById('waitlistForm'); if(!f) return;
+    f.addEventListener('submit', async function(e){
+      e.preventDefault();
+      var email = (f.email.value||'').trim(), school = (f.school && f.school.value||'').trim();
+      var t = document.getElementById('thanks'), btn = f.querySelector('button');
+      btn.disabled = true; var label = btn.textContent; btn.textContent = '…';
+      var GF = window.LOCKD_WAITLIST_FORM;
+      try {
+        if (GF && GF.action) {
+          var fd = new URLSearchParams(); fd.append(GF.email, email); if (GF.school && school) fd.append(GF.school, school);
+          await fetch(GF.action, { method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: fd.toString() });
+          t.textContent = "You're on the list — we'll reach out to set up your program demo.";
+        } else if (window.LOCKD_WAITLIST_ENDPOINT) {
+          await fetch(window.LOCKD_WAITLIST_ENDPOINT, { method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({ email: email, school: school, ref: location.href }) });
+          t.textContent = "You're on the list — we'll reach out to set up your program demo.";
+        } else {
+          t.textContent = "Thanks — we'll be in touch. (Connect the waitlist backend to start capturing emails.)";
+        }
+      } catch (_) { t.textContent = "Thanks — we'll be in touch."; }
+      t.style.display = 'block'; f.reset(); btn.disabled = false; btn.textContent = label;
+    });
+  })();
+</script>
+</body>
+</html>
